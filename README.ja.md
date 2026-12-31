@@ -2,7 +2,7 @@
 
 [English](README.md) | 日本語
 
-DynamoDB に 10 分ごとに記録した電力量（kWh）を、日本時間の日付で日別・月別に合計し、Grafana の棒グラフで表示するサンプルです。データの読み出しには OSS の [Ductus（dynamodb-timeseries-api）](https://github.com/furuya02/dynamodb-timeseries-api) を使います。Ductus のコードは変えず、設定ファイル（ductus/datasets.yaml）とダッシュボードだけを用意しています。
+DynamoDB に 10 分ごとに記録した電力量（kWh）を、日本時間の日付で日別・月別に合計し、Grafana の棒グラフで表示するサンプルです。データの読み出しには [Ductus（dynamodb-timeseries-api）](https://github.com/furuya02/dynamodb-timeseries-api) を使います。Ductus のコードは変えず、設定ファイル（ductus/datasets.yaml）とダッシュボードだけを用意しています。
 
 | パネル | クエリ | 内容 |
 |---|---|---|

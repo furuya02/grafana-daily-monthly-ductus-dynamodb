@@ -127,7 +127,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "blue"
+                  "fixedColor": "#264E86"
                 }
               }
             ]
@@ -142,7 +142,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "green"
+                  "fixedColor": "#2A9D8F"
                 }
               }
             ]
@@ -157,7 +157,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "orange"
+                  "fixedColor": "#F28E6B"
                 }
               }
             ]
@@ -420,7 +420,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "blue"
+                  "fixedColor": "#264E86"
                 }
               }
             ]
@@ -435,7 +435,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "green"
+                  "fixedColor": "#2A9D8F"
                 }
               }
             ]
@@ -450,7 +450,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "orange"
+                  "fixedColor": "#F28E6B"
                 }
               }
             ]
@@ -751,7 +751,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "blue"
+                  "fixedColor": "#264E86"
                 }
               }
             ]
@@ -770,7 +770,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "green"
+                  "fixedColor": "#2A9D8F"
                 }
               }
             ]
@@ -789,7 +789,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "orange"
+                  "fixedColor": "#F28E6B"
                 }
               }
             ]
@@ -964,7 +964,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "blue"
+                  "fixedColor": "#264E86"
                 }
               }
             ]
@@ -983,7 +983,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "green"
+                  "fixedColor": "#2A9D8F"
                 }
               }
             ]
@@ -1002,7 +1002,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "orange"
+                  "fixedColor": "#F28E6B"
                 }
               }
             ]
