@@ -1,0 +1,1029 @@
+{
+  "uid": "energy-daily-monthly",
+  "title": "Energy daily / monthly (Ductus)",
+  "timezone": "Asia/Tokyo",
+  "schemaVersion": 41,
+  "time": {
+    "from": "now-1M/M",
+    "to": "now-1M/M"
+  },
+  "refresh": "",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "日別の電力量（tz=Asia/Tokyo）",
+      "description": "interval=1d・agg=sum・tz=Asia/Tokyo。0 時（JST）で区切る",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 18,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "energy"
+              },
+              {
+                "key": "key",
+                "value": "line-a,line-b,utility"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "interval",
+                "value": "1d"
+              },
+              {
+                "key": "agg",
+                "value": "sum"
+              },
+              {
+                "key": "format",
+                "value": "wide"
+              },
+              {
+                "key": "tz",
+                "value": "Asia/Tokyo"
+              }
+            ]
+          },
+          "root_selector": "rows",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "line-a_energy",
+              "text": "line-a（プレス）",
+              "type": "number"
+            },
+            {
+              "selector": "line-b_energy",
+              "text": "line-b（成形）",
+              "type": "number"
+            },
+            {
+              "selector": "utility_energy",
+              "text": "utility（空調ほか）",
+              "type": "number"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: kWh",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "barAlignment": 1,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "line-a（プレス）"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "line-b（成形）"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "utility（空調ほか）"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "表示期間の合計（tz=Asia/Tokyo）",
+      "description": "日別の値を Grafana で合計",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "energy"
+              },
+              {
+                "key": "key",
+                "value": "line-a,line-b,utility"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "interval",
+                "value": "1d"
+              },
+              {
+                "key": "agg",
+                "value": "sum"
+              },
+              {
+                "key": "format",
+                "value": "wide"
+              },
+              {
+                "key": "tz",
+                "value": "Asia/Tokyo"
+              }
+            ]
+          },
+          "root_selector": "rows",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "line-a_energy",
+              "text": "line-a（プレス）",
+              "type": "number"
+            },
+            {
+              "selector": "line-b_energy",
+              "text": "line-b（成形）",
+              "type": "number"
+            },
+            {
+              "selector": "utility_energy",
+              "text": "utility（空調ほか）",
+              "type": "number"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "alias": "合計",
+            "replaceFields": false
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: kWh",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "日別の電力量（tz なし）",
+      "description": "interval=1d・agg=sum。tz を省略すると UTC の 0 時（JST の 9 時）で区切る",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 18,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "energy"
+              },
+              {
+                "key": "key",
+                "value": "line-a,line-b,utility"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "interval",
+                "value": "1d"
+              },
+              {
+                "key": "agg",
+                "value": "sum"
+              },
+              {
+                "key": "format",
+                "value": "wide"
+              }
+            ]
+          },
+          "root_selector": "rows",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "line-a_energy",
+              "text": "line-a（プレス）",
+              "type": "number"
+            },
+            {
+              "selector": "line-b_energy",
+              "text": "line-b（成形）",
+              "type": "number"
+            },
+            {
+              "selector": "utility_energy",
+              "text": "utility（空調ほか）",
+              "type": "number"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: kWh",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "barAlignment": 1,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "line-a（プレス）"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "line-b（成形）"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "utility（空調ほか）"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "表示期間の合計（tz なし）",
+      "description": "日別の値を Grafana で合計",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 6,
+        "x": 18,
+        "y": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "energy"
+              },
+              {
+                "key": "key",
+                "value": "line-a,line-b,utility"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "interval",
+                "value": "1d"
+              },
+              {
+                "key": "agg",
+                "value": "sum"
+              },
+              {
+                "key": "format",
+                "value": "wide"
+              }
+            ]
+          },
+          "root_selector": "rows",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "line-a_energy",
+              "text": "line-a（プレス）",
+              "type": "number"
+            },
+            {
+              "selector": "line-b_energy",
+              "text": "line-b（成形）",
+              "type": "number"
+            },
+            {
+              "selector": "utility_energy",
+              "text": "utility（空調ほか）",
+              "type": "number"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "alias": "合計",
+            "replaceFields": false
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: kWh",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value_and_name",
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "barchart",
+      "title": "月別の電力量（tz=Asia/Tokyo）",
+      "description": "日別の値を Grafana の Transformations（Format time → Group by）で月ごとに合計。表示期間に関係なく、2 か月前の 1 日から現在まで",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 18
+      },
+      "timeFrom": "now-2M/M",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "energy"
+              },
+              {
+                "key": "key",
+                "value": "line-a,line-b,utility"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "interval",
+                "value": "1d"
+              },
+              {
+                "key": "agg",
+                "value": "sum"
+              },
+              {
+                "key": "format",
+                "value": "wide"
+              },
+              {
+                "key": "tz",
+                "value": "Asia/Tokyo"
+              }
+            ]
+          },
+          "root_selector": "rows",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "line-a_energy",
+              "text": "line-a（プレス）",
+              "type": "number"
+            },
+            {
+              "selector": "line-b_energy",
+              "text": "line-b（成形）",
+              "type": "number"
+            },
+            {
+              "selector": "utility_energy",
+              "text": "utility（空調ほか）",
+              "type": "number"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "formatTime",
+          "options": {
+            "timeField": "time",
+            "outputFormat": "YYYY-MM",
+            "timezone": "Asia/Tokyo"
+          }
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "time": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "line-a（プレス）": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              },
+              "line-b（成形）": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              },
+              "utility（空調ほか）": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              }
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: kWh",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "line-a（プレス） (sum)"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "line-a（プレス）"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "line-b（成形） (sum)"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "line-b（成形）"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "utility（空調ほか） (sum)"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "utility（空調ほか）"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "xField": "time",
+        "stacking": "normal",
+        "showValue": "always",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "barchart",
+      "title": "月別の電力量（tz なし）",
+      "description": "同じ Transformations を、tz を省略した日別の値に当てた場合",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "tsapi"
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 18
+      },
+      "timeFrom": "now-2M/M",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "tsapi"
+          },
+          "type": "json",
+          "source": "url",
+          "parser": "backend",
+          "url": "query",
+          "url_options": {
+            "method": "GET",
+            "data": "",
+            "params": [
+              {
+                "key": "dataset",
+                "value": "energy"
+              },
+              {
+                "key": "key",
+                "value": "line-a,line-b,utility"
+              },
+              {
+                "key": "from",
+                "value": "${__from}"
+              },
+              {
+                "key": "to",
+                "value": "${__to}"
+              },
+              {
+                "key": "interval",
+                "value": "1d"
+              },
+              {
+                "key": "agg",
+                "value": "sum"
+              },
+              {
+                "key": "format",
+                "value": "wide"
+              }
+            ]
+          },
+          "root_selector": "rows",
+          "columns": [
+            {
+              "selector": "time",
+              "text": "time",
+              "type": "timestamp_epoch"
+            },
+            {
+              "selector": "line-a_energy",
+              "text": "line-a（プレス）",
+              "type": "number"
+            },
+            {
+              "selector": "line-b_energy",
+              "text": "line-b（成形）",
+              "type": "number"
+            },
+            {
+              "selector": "utility_energy",
+              "text": "utility（空調ほか）",
+              "type": "number"
+            }
+          ],
+          "filters": [],
+          "format": "table"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "formatTime",
+          "options": {
+            "timeField": "time",
+            "outputFormat": "YYYY-MM",
+            "timezone": "Asia/Tokyo"
+          }
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "time": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "line-a（プレス）": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              },
+              "line-b（成形）": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              },
+              "utility（空調ほか）": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              }
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: kWh",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "line-a（プレス） (sum)"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "line-a（プレス）"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "line-b（成形） (sum)"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "line-b（成形）"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "utility（空調ほか） (sum)"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "utility（空調ほか）"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "orientation": "vertical",
+        "xField": "time",
+        "stacking": "normal",
+        "showValue": "always",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    }
+  ]
+}

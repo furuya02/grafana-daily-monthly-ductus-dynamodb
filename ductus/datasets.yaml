@@ -1,0 +1,13 @@
+# Ductus の設定（このファイルを -c config= で指定してデプロイする）
+# 参考: https://github.com/furuya02/dynamodb-timeseries-api/blob/v0.1.0/docs/ja/02-datasets.md
+datasets:
+  energy:
+    description: Energy consumption per 10 minutes (kWh)
+    table: grafana-daily-monthly-ductus-dynamodb-energy
+    partitionKey: { name: meterId }
+    sortKey: { name: ts, format: epoch_ms }
+    keys: { values: [line-a, line-b, utility] }
+    fields:
+      - { name: energy, unit: kwatth } # その 10 分間に使った電力量（kWh）
+    limits:
+      maxRange: 93d # 3 か月分を 1 回で読めるようにする（既定は 31d）
