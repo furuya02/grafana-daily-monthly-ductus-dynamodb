@@ -2,7 +2,7 @@
 
 English | [日本語](README.ja.md)
 
-A sample that sums energy consumption (kWh) recorded in DynamoDB every 10 minutes into daily and monthly totals by Japan time dates, and shows them as bar charts in Grafana. Data is read through the OSS [Ductus (dynamodb-timeseries-api)](https://github.com/furuya02/dynamodb-timeseries-api). The Ductus code is not modified; this repository only provides a configuration file (ductus/datasets.yaml) and a dashboard.
+A sample that sums energy consumption (kWh) recorded in DynamoDB every 10 minutes into daily and monthly totals by Japan time dates, and shows them as bar charts in Grafana. Data is read through [Ductus (dynamodb-timeseries-api)](https://github.com/furuya02/dynamodb-timeseries-api). The Ductus code is not modified; this repository only provides a configuration file (ductus/datasets.yaml) and a dashboard.
 
 | Panel | Query | Description |
 |---|---|---|
